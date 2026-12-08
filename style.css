@@ -1,0 +1,2753 @@
+/* ==========================================
+   SolarSense CSS
+   Phase 4 — Step 1 & Step 2
+   Design System, Base Page and Header
+   ========================================== */
+
+/* ===== STEP 1: DESIGN SYSTEM ===== */
+
+:root {
+  /* Backgrounds */
+  --bg: #0b1220;
+  --surface: #111b2e;
+  --surface-2: #17243b;
+  --border: #25364f;
+
+  /* Text */
+  --text: #e6edf7;
+  --text-muted: #9fb0c8;
+
+  /* Brand and energy colours */
+  --accent: #22c55e;
+  --solar: #22d3ee;
+  --battery: #a78bfa;
+  --grid: #60a5fa;
+  --load: #fb923c;
+
+  /* Status */
+  --ok: var(--accent);
+  --warn: #facc15;
+  --danger: #f87171;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Rounded corners */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+
+  /* Fonts */
+  --font-sans: system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --font-mono: ui-monospace, SFMono-Regular, Menlo,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Dark theme */
+  color-scheme: dark;
+}
+
+/* Universal box sizing */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+/* ===== STEP 2A: LAYOUT VARIABLES & BASE TEXT ===== */
+
+:root {
+  --page-max: 72rem;
+  --gutter: var(--space-4);
+  --solar-soft: rgba(34, 211, 238, 0.12);
+}
+
+/* Base page */
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Reset heading and paragraph margins */
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Heading line heights */
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+/* Heading sizes */
+
+h1 {
+  font-size: 1.125rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+/* Small text */
+
+small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+
+/* ===== STEP 2B: PAGE CONTAINER ===== */
+
+.app {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+
+/* ===== STEP 2C: HEADER ===== */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  padding: var(--space-3)
+    max(
+      var(--gutter),
+      calc(50% - var(--page-max) / 2 + var(--gutter))
+    );
+
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+
+/* ===== SIMULATED BADGE ===== */
+
+.sim-badge {
+  flex-shrink: 0;
+
+  padding: var(--space-1) var(--space-3);
+
+  border: 1px solid var(--solar);
+  border-radius: var(--radius-pill);
+
+  background: var(--solar-soft);
+  color: var(--solar);
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (min-width: 48rem) {
+
+  :root {
+    --gutter: var(--space-5);
+  }
+
+  .app {
+    gap: var(--space-5);
+  }
+
+  .app-header {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .sim-badge {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.8125rem;
+  }
+}html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+/* ===== STEP 3: DASHBOARD LAYOUT ===== */
+
+section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-card);
+}
+
+section h2 {
+  margin-bottom: var(--space-4);
+}
+
+section h3 {
+  margin-bottom: var(--space-2);
+}
+
+.live-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.live-card h3 {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.live-card .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.live-card .unit {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}/* ===== STEP 4: CONTROLS & INPUTS ===== */
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 1rem;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: 0.2s ease;
+}
+
+button:hover {
+  border-color: var(--solar);
+  background: var(--solar-soft);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--solar);
+  box-shadow: 0 0 0 2px var(--solar-soft);
+}
+
+input[type="checkbox"] {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+label {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin-bottom: var(--space-1);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}/* ===== STEP 5: APPLIANCES & BATTERY ===== */
+
+.appliance-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
+
+.appliance-card h3 {
+  font-size: 1rem;
+}
+
+.appliance-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.appliance-card .status {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.appliance-card.active {
+  border-color: var(--accent);
+}
+
+.battery-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.battery-visual {
+  width: 100%;
+  height: 24px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.battery-fill {
+  height: 100%;
+  width: 50%;
+  background: var(--battery);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.battery-fill.charging {
+  background: var(--accent);
+}
+
+.battery-fill.low {
+  background: var(--danger);
+}
+
+@media (max-width: 480px) {
+  .appliance-controls {
+    grid-template-columns: 1fr;
+  }
+}/* ===== STEP 6: POWER FLOW & CHARTS ===== */
+
+.power-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.flow-card {
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.flow-card h3 {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.flow-card .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  padding: var(--space-2);
+  background: var(--surface-2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  margin-bottom: var(--space-3);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .power-flow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .chart-container {
+    height: 320px;
+  }
+}/* ===== STEP 7: FINAL STYLING ===== */
+
+/* Settings */
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Financial and environmental cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.summary-card {
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.summary-card h3 {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.summary-card .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Appliance summary */
+.appliance-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* Status indicators */
+.status {
+  color: var(--text-muted);
+}
+
+.status.active {
+  color: var(--accent);
+}
+
+.status.warning {
+  color: var(--warn);
+}
+
+/* Equations */
+.equation {
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border-left: 3px solid var(--solar);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  padding: var(--space-5);
+  font-size: 0.8125rem;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+  .app {
+    padding: var(--space-3);
+  }
+
+  section {
+    padding: var(--space-3);
+  }
+
+  .dashboard-grid,
+  .settings-grid,
+  .summary-grid,
+  .appliance-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .live-card .value {
+    font-size: 1.25rem;
+  }
+
+  .flow-card .value {
+    font-size: 1rem;
+  }
+
+  .chart-container {
+    height: 220px;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: var(--solar);
+  color: var(--bg);
+} 
+/* ===== SOLARSENSE MODERN THEME ===== */
+
+body {
+  background: #0b1220;
+  color: #e5e7eb;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+section {
+  background: #151f30;
+  border: 1px solid #263449;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+h1, h2, h3 {
+  color: #f8fafc;
+}
+
+h2 {
+  border-bottom: 1px solid #334155;
+  padding-bottom: 12px;
+}
+
+p {
+  color: #cbd5e1;
+}
+/* ===== HEADINGS AND VALUES ===== */
+
+h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #4ade80;
+}
+
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  color: #4ade80;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #facc15;
+}
+
+section p {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+label {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+/* ===== MODERN BUTTONS ===== */
+
+button {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  margin: 5px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+/* ===== BATTERY AND ENERGY METERS ===== */
+
+meter {
+  width: 100%;
+  height: 22px;
+  margin: 10px 0;
+  accent-color: #22c55e;
+}
+
+#battery-gauge {
+  background: #263449;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#battery-fill {
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  border-radius: 12px;
+  transition: width 0.4s ease;
+}
+
+#battery-percent {
+  color: #4ade80;
+  font-size: 24px;
+  font-weight: 800;
+}
+/* ===== INPUT CONTROLS ===== */
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #22c55e;
+  cursor: pointer;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+input[type="number"],
+input[type="text"] {
+  padding: 10px;
+  background: #1e293b;
+  color: white;
+  border: 1px solid #475569;
+  border-radius: 8px;
+}
+/* ===== GRAPH CONTAINERS ===== */
+
+.chart-container {
+  background: #0f1929;
+  border: 1px solid #263449;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 15px 0;
+  min-height: 260px;
+}
+
+.chart-container h3 {
+  margin-bottom: 15px;
+  color: #4ade80;
+}
+
+canvas {
+  max-width: 100%;
+}
+/* ===== MOBILE RESPONSIVE DESIGN ===== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+section {
+  width: 100%;
+}
+
+.chart-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+canvas {
+  width: 100% !important;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  section {
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 19px;
+  }
+
+  button {
+    padding: 11px 14px;
+  }
+
+  .chart-container {
+    min-height: 230px;
+    padding: 10px;
+  }
+}
+/* ===== PROFESSIONAL DASHBOARD LAYOUT ===== */
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.app-header {
+  max-width: 1400px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sim-badge {
+  background: #14532d;
+  color: #4ade80;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Live dashboard cards */
+#live-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#live-cards h2 {
+  grid-column: 1 / -1;
+}
+
+.live-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.live-card p {
+  color: #4ade80;
+  font-size: 24px;
+}
+
+/* Power flow cards */
+.flow-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.flow-item {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+/* Daily summary cards */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.summary-grid > div {
+  background: #1e293b;
+  padding: 14px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+/* Desktop graph layout */
+#graphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#graphs h2 {
+  grid-column: 1 / -1;
+}
+
+#graphs .chart-container:first-of-type {
+  grid-column: 1 / -1;
+}
+
+/* Tablet and mobile */
+@media (max-width: 800px) {
+  #live-cards,
+  .flow-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #graphs {
+    grid-template-columns: 1fr;
+  }
+
+  #graphs .chart-container:first-of-type {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* ===== SETTINGS AND APPLIANCE CARDS ===== */
+
+#controls > div {
+  background: #111c2d;
+  border: 1px solid #263449;
+  border-radius: 14px;
+  padding: 18px;
+  margin: 16px 0;
+}
+
+.appliance-row {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 15px;
+  margin: 12px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: center;
+}
+
+.appliance-row h3,
+.appliance-row p {
+  grid-column: 1 / -1;
+}
+
+.appliance-row label {
+  min-width: 0;
+}
+
+.appliance-row input[type="number"],
+.appliance-row input[type="time"] {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .appliance-row {
+    grid-template-columns: 1fr;
+  }
+
+  .appliance-row h3,
+  .appliance-row p {
+    grid-column: auto;
+  }
+}
+/* ===== FINANCIAL AND ENVIRONMENT CARDS ===== */
+
+#savings,
+#environment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#savings h2,
+#environment h2 {
+  grid-column: 1 / -1;
+}
+
+#savings > div,
+#environment > div {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+#savings p {
+  color: #4ade80;
+}
+
+#environment p {
+  color: #facc15;
+}
+
+@media (max-width: 480px) {
+  #savings,
+  #environment {
+    grid-template-columns: 1fr;
+  }
+}
+/* ===== FOOTER ===== */
+
+footer {
+  max-width: 1400px;
+  margin: 30px auto 10px;
+  padding: 22px;
+  text-align: center;
+  background: #111c2d;
+  border: 1px solid #263449;
+  border-radius: 14px;
+}
+
+footer p {
+  color: #4ade80;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+footer small {
+  display: block;
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+/* ===== GRAPH SIZE FIX ===== */
+
+.chart-container {
+  position: relative;
+  height: 340px;
+  min-height: 340px;
+  overflow: visible;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 270px !important;
+}
+
+@media (max-width: 600px) {
+  .chart-container {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .chart-container canvas {
+    height: 250px !important;
+  }
+} 
+/* ===== BATTERY GAUGE FIX ===== */
+
+#battery-gauge {
+  width: 100%;
+  height: 28px;
+  background: #334155;
+  border: 2px solid #475569;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+#battery-fill {
+  height: 100%;
+  width: 50%;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+/* ===== SOLARSENSE NAVIGATION ===== */
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.app-header {
+  flex-wrap: wrap;
+}
+
+.app-nav a {
+  color: #cbd5e1;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  padding: 10px 16px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.app-nav a:hover {
+  background: #166534;
+  color: #ffffff;
+  border-color: #22c55e;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+
+/* Mobile navigation */
+@media (max-width: 600px) {
+  .app-nav {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .app-nav a {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+}
+/* ===== NAVIGATION FOCUS ===== */
+
+.app-nav a:focus {
+  outline: 2px solid #4ade80;
+  outline-offset: 3px;
+}
+
+.app-nav a:active {
+  background: #166534;
+  color: white;
+}
+/* ===== SOLARSENSE BRANDING ===== */
+
+.app-header h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #facc15, #4ade80);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin: 0;
+}
+
+.app-header .sim-badge {
+  letter-spacing: 1px;
+  border: 1px solid #22c55e;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.12);
+}
+
+@media (max-width: 600px) {
+  .app-header h1 {
+    font-size: 26px;
+  }
+}
+/* ===== SECTION ACCENTS ===== */
+
+section h2 {
+  position: relative;
+  padding-bottom: 14px;
+  border-bottom: none;
+}
+
+section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 55px;
+  height: 3px;
+  background: linear-gradient(90deg, #22c55e, #facc15);
+  border-radius: 5px;
+}
+/* SYSTEM OVERVIEW */
+#system-overview {
+  margin-bottom: 20px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.overview-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+.overview-card span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.overview-card p {
+  color: #4ade80;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 800px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-card {
+    padding: 12px;
+  }
+
+  .overview-card p {
+    font-size: 17px;
+  }
+}
+/* LIVE ENERGY FLOW DIAGRAM */
+.live-energy-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.energy-node {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 18px 10px;
+  text-align: center;
+  min-width: 0;
+}
+
+.energy-node span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.energy-node strong {
+  color: #f8fafc;
+}
+
+.energy-node p {
+  color: #4ade80;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 0;
+}
+
+.energy-arrow {
+  color: #4ade80;
+  font-size: 28px;
+  animation: energyPulse 1.2s infinite alternate;
+}
+
+.energy-branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@keyframes energyPulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .live-energy-flow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .energy-arrow {
+    transform: rotate(90deg);
+    text-align: center;
+  }
+
+  .energy-branches {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+#flow-battery-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #334155;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+}
+#flow-grid-status {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #334155;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 700;
+}
+/* ENERGY FLOW ANIMATION */
+.energy-node {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.energy-node.active {
+  border-color: #4ade80;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.2);
+}
+
+.energy-node.charging {
+  border-color: #22c55e;
+  box-shadow: 0 0 14px rgba(34, 197, 94, 0.25);
+}
+
+.energy-node.exporting {
+  border-color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+/* SYSTEM HEALTH */
+#overview-health {
+  color: #4ade80;
+  font-weight: 800;
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.2);
+}
+
+/* SYSTEM HEALTH COLOURS */
+#overview-health {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(34, 197, 94, 0.15);
+  color: #4ade80;
+  font-size: 15px;
+}
+
+#overview-health.health-warning {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+#overview-health.health-full {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+/* OVERVIEW BATTERY PROGRESS */
+.overview-battery-track {
+  width: 100%;
+  height: 9px;
+  background: #334155;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+#overview-battery-fill {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+#overview-battery-percent {
+  display: block;
+  color: #4ade80;
+  font-size: 12px;
+  margin-top: 6px;
+}
+#overview-battery-fill {
+  background: #4ade80;
+}
+
+#overview-battery-fill.battery-medium {
+  background: #facc15;
+}
+
+#overview-battery-fill.battery-low {
+  background: #f87171;
+}
+/* HERO SECTION */
+.hero {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 70px 20px;
+  margin-bottom: 35px;
+  background:
+    radial-gradient(circle at 50% 40%, #164e3b 0%, #101c2d 45%, #0b1220 100%);
+  border: 1px solid #263b50;
+  border-radius: 22px;
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.hero-tag {
+  display: inline-block;
+  color: #4ade80;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 7vw, 60px);
+  line-height: 1.15;
+  margin: 10px 0 20px;
+  color: #ffffff;
+}
+
+.hero p {
+  color: #bdc9d8;
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.hero-button {
+  display: inline-block;
+  background: #22c55e;
+  color: #07130d;
+  padding: 14px 25px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.25s;
+}
+
+.hero-button:hover {
+  background: #4ade80;
+  transform: translateY(-2px);
+}
+
+.hero small {
+  display: block;
+  color: #8da1b8;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 22px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 65vh;
+    padding: 50px 18px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+}
+/* STICKY NAVIGATION */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(11, 18, 32, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #263b50;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Mobile navigation */
+.app-nav {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.app-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.app-nav a {
+  flex-shrink: 0;
+}
+/* SCROLLING WEBSITE SECTIONS */
+.app > section {
+  margin-top: 45px;
+  margin-bottom: 45px;
+  padding: 28px;
+  border-radius: 18px;
+  scroll-margin-top: 110px;
+}
+
+.app > section > h2 {
+  font-size: clamp(23px, 4vw, 32px);
+  color: #ffffff;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+  .app > section {
+    padding: 18px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+  }
+}
+/* PROFESSIONAL FOOTER */
+footer {
+  text-align: center;
+  padding: 45px 20px;
+  margin-top: 50px;
+  border-top: 1px solid #263b50;
+  background: #101a2a;
+  border-radius: 18px 18px 0 0;
+}
+
+footer p {
+  color: #4ade80;
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+footer small {
+  display: block;
+  color: #9aabc0;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+/* HERO SPACING FIX */
+#home {
+  margin-top: 20px;
+  min-height: 65vh;
+}
+
+@media (max-width: 600px) {
+  #home {
+    margin-top: 12px;
+    padding: 35px 16px;
+    min-height: 55vh;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+}
+/* SINGLE-ROW MOBILE NAVIGATION */
+.app-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 10px;
+  padding: 10px 0;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.app-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.app-nav a {
+  flex: 0 0 auto;
+  padding: 10px 15px;
+  font-size: 14px;
+}
+/* HEADER LAYOUT */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.app-header h1,
+.app-header .sim-badge {
+  align-self: flex-start;
+}
+
+.app-nav {
+  width: 100%;
+  box-sizing: border-box;
+}
+/* SYSTEM HEALTH CARD */
+#overview-health {
+  display: block;
+  margin-bottom: 10px;
+}
+
+#overview-health-message {
+  display: block;
+  line-height: 1.5;
+  color: #aebed0;
+  font-size: 13px;
+  overflow-wrap: break-word;
+}
+/* SECTION VISUAL SEPARATION */
+#system-overview,
+#energy-flow,
+#graphs,
+#controls,
+#savings {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: linear-gradient(145deg, #151f30, #101a2a);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+/* SECTION DESCRIPTIONS */
+.section-description {
+  color: #aebed0;
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 650px;
+  margin: -12px 0 25px;
+}
+/* ANALYTICS SECTION LABEL */
+.section-tag {
+  display: inline-block;
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+/* ENERGY FLOW DASHBOARD */
+.live-energy-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.energy-node {
+  min-width: 115px;
+  padding: 20px 14px;
+  text-align: center;
+  background: linear-gradient(145deg, #223149, #172437);
+  border: 1px solid #33465e;
+  border-radius: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.energy-node > span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.energy-node strong {
+  display: block;
+  color: #e2e8f0;
+  font-size: 13px;
+}
+
+.energy-node p {
+  color: #4ade80;
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.energy-node small {
+  color: #aebed0;
+}
+
+.energy-arrow {
+  color: #4ade80;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.energy-branches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+@media (max-width: 600px) {
+  .live-energy-flow {
+    gap: 10px;
+  }
+
+  .energy-node {
+    min-width: 105px;
+    padding: 16px 10px;
+  }
+
+  .energy-arrow {
+    font-size: 20px;
+  }
+}
+/* DYNAMIC ENERGY STATUS */
+.energy-node.active {
+  border-color: #22c55e;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.18);
+}
+
+.energy-node.charging {
+  border-color: #38bdf8;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.2);
+}
+
+.energy-node.exporting {
+  border-color: #f59e0b;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.2);
+}
+
+.energy-node {
+  transition: all 0.3s ease;
+}
+/* ENERGY FLOW LEGEND */
+.energy-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 20px;
+  color: #bdc9d8;
+  font-size: 12px;
+}
+
+.energy-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.green { background: #22c55e; }
+.legend-dot.blue { background: #38bdf8; }
+.legend-dot.orange { background: #f59e0b; }
+/* GRID CONNECTION STATUS */
+.grid-status-panel {
+  margin-top: 25px;
+  padding: 16px;
+  background: #101a2a;
+  border: 1px solid #33465e;
+  border-radius: 14px;
+}
+
+.grid-status-label {
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+
+.grid-status-panel p {
+  color: #ffffff;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.grid-status-panel small {
+  color: #aebed0;
+  line-height: 1.6;
+}
+/* SETTINGS GROUPS */
+#controls .control-group,
+#controls .settings-group,
+#controls .control-card {
+  border: 1px solid #33465e;
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+  background: linear-gradient(145deg, #1e293b, #172437);
+}
+
+#controls label {
+  color: #dbeafe;
+  font-weight: 600;
+}
+
+#controls input,
+#controls select {
+  max-width: 100%;
+}
+/* ===== STEP 17: ENGINEERING EQUATIONS ===== */
+
+#equations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#equations h2 {
+  grid-column: 1 / -1;
+}
+
+#equations > div {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-left: 4px solid #22c55e;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+
+#equations h3 {
+  color: #4ade80;
+  margin-bottom: 10px;
+}
+
+/* The formula itself */
+#equations p {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: #f8fafc;
+  background: #0f1929;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+#equations small {
+  display: block;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+  #equations {
+    grid-template-columns: 1fr;
+  }
+
+  #equations p {
+    font-size: 14px;
+  }
+}
+/* ===== STEP 23: HEADER, CONTROLS, LIVE CARDS ===== */
+
+/* --- Section spacing: the page gap does the spacing --- */
+.app {
+  gap: 24px;
+}
+
+.app > section,
+#system-overview {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* --- Desktop header: brand left, nav right --- */
+@media (min-width: 900px) {
+  .app-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .app-header h1,
+  .app-header .sim-badge {
+    align-self: center;
+  }
+
+  .app-header h1 {
+    font-size: 28px;
+    white-space: nowrap;
+  }
+
+  .app-header .app-nav {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .app-header .app-nav a {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+
+/* --- Overview: 8 cards = 4 x 2 on desktop --- */
+@media (min-width: 801px) {
+  .overview-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* --- Simulation control panel --- */
+#sim-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+#sim-bar > h2 {
+  grid-column: 1 / -1;
+}
+
+/* Hidden because the big clock already shows the time */
+#sim-bar > p {
+  display: none;
+}
+
+#sim-bar > div {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+/* Clock and slider card */
+#sim-bar > div:first-of-type {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+#sim-bar > div:first-of-type label {
+  margin: 0;
+}
+
+#out-hour {
+  font-size: 28px;
+  font-weight: 800;
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+}
+
+#sim-bar input[type="range"] {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Buttons card */
+#sim-bar > div:nth-of-type(2) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+#sim-bar > div:nth-of-type(2) label,
+#sim-bar > div:nth-of-type(2) select {
+  grid-column: 1 / -1;
+}
+
+#sim-bar > div:nth-of-type(2) label {
+  margin: 6px 0 -2px;
+}
+
+#sim-bar select {
+  margin: 0;
+}
+
+#sim-bar button {
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+}
+
+#btn-play { background: #15803d; }
+#btn-play:hover { background: #166534; }
+#btn-pause { background: #b45309; }
+#btn-pause:hover { background: #92400e; }
+#btn-reset { background: #475569; }
+#btn-reset:hover { background: #334155; }
+#btn-step { background: #2563eb; }
+#btn-step:hover { background: #1d4ed8; }
+
+@media (min-width: 800px) {
+  #sim-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #sim-bar > div:nth-of-type(2) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* --- Live dashboard cards --- */
+#live-cards .live-card {
+  border-top: 3px solid #475569;
+  overflow-wrap: anywhere;
+}
+
+#live-cards .live-card h3 {
+  color: #94a3b8;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#live-cards .live-card p {
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  margin: 6px 0;
+}
+
+#live-cards .live-card:nth-of-type(1) { border-top-color: #facc15; }
+#live-cards .live-card:nth-of-type(2) { border-top-color: #fb923c; }
+#live-cards .live-card:nth-of-type(3) { border-top-color: #4ade80; }
+#live-cards .live-card:nth-of-type(4) { border-top-color: #38bdf8; }
+
+#live-cards .live-card:nth-of-type(1) p { color: #facc15; }
+#live-cards .live-card:nth-of-type(2) p { color: #fb923c; }
+#live-cards .live-card:nth-of-type(3) p { color: #4ade80; }
+#live-cards .live-card:nth-of-type(4) p { color: #38bdf8; }
+
+#live-cards .live-card:nth-of-type(1) h3::before { content: "☀️ "; }
+#live-cards .live-card:nth-of-type(2) h3::before { content: "🏠 "; }
+#live-cards .live-card:nth-of-type(3) h3::before { content: "🔋 "; }
+#live-cards .live-card:nth-of-type(4) h3::before { content: "⚡ "; }
+
+/* --- Gentle lift on hover (mouse devices only) --- */
+.live-card,
+.overview-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) {
+  .live-card:hover,
+  .overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+/* ===== STEP 24: SETTINGS, APPLIANCES, SAVINGS, ENVIRONMENT ===== */
+
+/* --- Settings section as a grid; heading first, then description --- */
+#controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+
+#controls > .section-tag { order: -3; grid-column: 1 / -1; margin: 0; }
+#controls > h2 { order: -2; grid-column: 1 / -1; margin: 0; }
+#controls > .section-description { order: -1; grid-column: 1 / -1; margin: 0 0 6px; }
+
+#controls > div { margin: 0; }
+
+/* System settings first, appliances last */
+#group-solar { order: 1; }
+#group-battery { order: 2; }
+#group-tariff { order: 3; }
+#group-appliances { order: 4; grid-column: 1 / -1; }
+
+/* --- Solar, battery and tariff cards --- */
+#group-solar,
+#group-battery,
+#group-tariff {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 4px;
+}
+
+#group-solar > h3,
+#group-battery > h3,
+#group-tariff > h3,
+#group-appliances > h3 {
+  margin: 0 0 4px;
+  color: #4ade80;
+  font-size: 17px;
+}
+
+#group-solar > label,
+#group-battery > label,
+#group-tariff > label {
+  margin: 10px 0 0;
+}
+
+#group-solar > p {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+/* --- Appliances container and summary strip --- */
+#group-appliances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#group-appliances > h3 { grid-column: 1 / -1; }
+
+#group-appliances > p {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+#group-appliances > p > span {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(20px, 4vw, 26px);
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #4ade80;
+}
+
+/* --- Each appliance card --- */
+#group-appliances > .appliance-row {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "title title status"
+    "enabled schedule schedule"
+    "plabel slabel elabel"
+    "pinput sinput einput";
+  gap: 6px 10px;
+  border-left: 4px solid #475569;
+}
+
+#group-appliances .appliance-row > h3 { grid-area: title; margin: 0; }
+
+#group-appliances .appliance-row > p {
+  grid-area: status;
+  justify-self: end;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #334155;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+#group-appliances .appliance-row > label:nth-of-type(1) { grid-area: enabled; }
+#group-appliances .appliance-row > label:nth-of-type(2) { grid-area: plabel; }
+#group-appliances .appliance-row > label:nth-of-type(3) { grid-area: schedule; }
+#group-appliances .appliance-row > label:nth-of-type(4) { grid-area: slabel; }
+#group-appliances .appliance-row > label:nth-of-type(5) { grid-area: elabel; }
+
+#group-appliances .appliance-row > input:nth-of-type(1) { grid-area: pinput; }
+#group-appliances .appliance-row > input:nth-of-type(2) { grid-area: sinput; }
+#group-appliances .appliance-row > input:nth-of-type(3) { grid-area: einput; }
+
+/* Checkbox labels become tappable chips */
+#group-appliances .appliance-row > label:nth-of-type(1),
+#group-appliances .appliance-row > label:nth-of-type(3) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  margin: 0 0 6px;
+  padding: 0 10px;
+  background: #0f1929;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  color: #e2e8f0;
+}
+
+/* Field labels */
+#group-appliances .appliance-row > label:nth-of-type(2),
+#group-appliances .appliance-row > label:nth-of-type(4),
+#group-appliances .appliance-row > label:nth-of-type(5) {
+  margin: 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+#group-appliances input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+}
+
+#group-appliances .appliance-row > input {
+  min-width: 0;
+  height: 44px;
+}
+
+/* Enabled cards get a green edge, disabled ones fade (needs :has) */
+#group-appliances .appliance-row:has(> label:first-of-type input:checked) {
+  border-left-color: #22c55e;
+}
+
+#group-appliances .appliance-row:not(:has(> label:first-of-type input:checked)) {
+  opacity: 0.7;
+}
+
+/* --- Savings and Environment cards --- */
+#savings > div,
+#environment > div {
+  border-top: 3px solid #22c55e;
+}
+
+#environment > div { border-top-color: #facc15; }
+
+#savings h3,
+#environment h3 {
+  color: #94a3b8;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#savings p,
+#environment p {
+  margin-top: 4px;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 800;
+}
+
+#savings > div:nth-of-type(1) h3::before { content: "💰 "; }
+#savings > div:nth-of-type(2) h3::before { content: "📅 "; }
+#savings > div:nth-of-type(3) h3::before { content: "📈 "; }
+#savings > div:nth-of-type(4) h3::before { content: "⏳ "; }
+
+#environment > div:nth-of-type(1) h3::before { content: "🌍 "; }
+#environment > div:nth-of-type(2) h3::before { content: "♻️ "; }
+#environment > div:nth-of-type(4) h3::before { content: "🌳 "; }
+#environment > div:nth-of-type(5) h3::before { content: "🚗 "; }
+
+/* --- Tablet and desktop --- */
+@media (min-width: 520px) {
+  #group-appliances > .appliance-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 519px) {
+  #group-appliances > .appliance-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "title status"
+      "enabled schedule"
+      "plabel slabel"
+      "pinput sinput"
+      "elabel ."
+      "einput .";
+  }
+}
+
+@media (min-width: 900px) {
+  #savings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #environment {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  #environment > div { grid-column: span 2; }
+
+  #environment > div:nth-of-type(4),
+  #environment > div:nth-of-type(5) {
+    grid-column: span 3;
+  }
+}
+
+@media (min-width: 1000px) {
+  #group-appliances {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #group-appliances > .appliance-row {
+    grid-column: span 2;
+  }
+}
+/* ===== STEP 25: PREMIUM LOOK ===== */
+
+/* --- Font and page background --- */
+body,
+button,
+input,
+select {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+}
+
+/* Replaces the faint CodePen watermark background */
+html {
+  background: #0b1220;
+  scrollbar-color: #334155 #0b1220;
+}
+
+body {
+  background: transparent;
+}
+
+/* Soft colour glows that stay fixed behind the page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 8% -10%, rgba(34, 197, 94, 0.18), transparent 60%),
+    radial-gradient(50rem 36rem at 100% 0%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(50rem 40rem at 50% 110%, rgba(250, 204, 21, 0.07), transparent 60%);
+}
+
+/* --- Hero: glowing sun --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: rgba(74, 222, 128, 0.25);
+  box-shadow: 0 30px 80px -30px rgba(34, 197, 94, 0.35);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 520px;
+  height: 520px;
+  margin-left: -260px;
+  z-index: -1;
+  background: radial-gradient(
+    circle,
+    rgba(250, 204, 21, 0.38) 0%,
+    rgba(250, 204, 21, 0.12) 35%,
+    transparent 65%
+  );
+  animation: sunBreathe 7s ease-in-out infinite;
+}
+
+@keyframes sunBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #bbf7d0 45%, #fde68a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.hero-tag {
+  padding: 6px 14px;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.hero-button {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  box-shadow: 0 10px 30px -8px rgba(34, 197, 94, 0.7);
+}
+
+.hero-button:hover {
+  background: linear-gradient(135deg, #86efac, #22c55e);
+  box-shadow: 0 14px 34px -8px rgba(34, 197, 94, 0.85);
+}
+
+/* --- Glass-style sections --- */
+#system-overview,
+#sim-bar,
+#live-cards,
+#energy-flow,
+#battery,
+#daily-summary,
+#graphs,
+#controls,
+#savings,
+#environment,
+#equations {
+  background: linear-gradient(160deg, rgba(30, 41, 59, 0.72), rgba(15, 23, 42, 0.78));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 48px -28px rgba(0, 0, 0, 0.7);
+}
+
+/* Cards inside sections */
+.overview-card,
+.live-card,
+.summary-grid > div,
+#savings > div,
+#environment > div,
+#equations > div {
+  background: linear-gradient(160deg, rgba(51, 65, 85, 0.45), rgba(30, 41, 59, 0.6));
+}
+
+/* Small uppercase labels on overview cards */
+.overview-card > span:first-child {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Numbers keep a steady width while the simulation runs */
+.overview-card p,
+.live-card p,
+.summary-grid p,
+.energy-node p,
+#savings p,
+#environment p,
+#battery p {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Section title icons --- */
+#system-overview > h2::before { content: "📊 "; }
+#sim-bar > h2::before { content: "🎛️ "; }
+#live-cards > h2::before { content: "⚡ "; }
+#energy-flow > h2::before { content: "🔄 "; }
+#battery > h2::before { content: "🔋 "; }
+#daily-summary > h2::before { content: "📅 "; }
+#graphs > h2::before { content: "📈 "; }
+#controls > h2::before { content: "⚙️ "; }
+#savings > h2::before { content: "💰 "; }
+#environment > h2::before { content: "🌱 "; }
+#equations > h2::before { content: "🧮 "; }
+
+/* --- Power flow: glowing active nodes --- */
+.energy-node > span {
+  font-size: 34px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes nodeGlow {
+  0%, 100% { box-shadow: 0 0 10px var(--glow, rgba(34, 197, 94, 0.2)); }
+  50% { box-shadow: 0 0 26px var(--glow, rgba(34, 197, 94, 0.2)); }
+}
+
+.energy-node.active {
+  --glow: rgba(34, 197, 94, 0.45);
+  animation: nodeGlow 2.4s ease-in-out infinite;
+}
+
+.energy-node.charging {
+  --glow: rgba(56, 189, 248, 0.5);
+  animation: nodeGlow 2.4s ease-in-out infinite;
+}
+
+.energy-node.exporting {
+  --glow: rgba(245, 158, 11, 0.5);
+  animation: nodeGlow 2.4s ease-in-out infinite;
+}
+
+/* --- Battery bars glow --- */
+#battery-fill,
+#overview-battery-fill {
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.55);
+}
+
+/* --- Buttons --- */
+button {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 14px -6px rgba(0, 0, 0, 0.6);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #86efac;
+  outline-offset: 2px;
+}
+
+/* --- Respect people who turn animations off --- */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .energy-node,
+  .energy-arrow {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* ===== STEP 26: SCROLL-WEBSITE LOOK ===== */
+
+/* --- Glass header and pill navigation --- */
+.app-header {
+  background: rgba(11, 18, 32, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.app-nav a {
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+}
+
+.app-nav a:hover {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+/* The section you are currently reading */
+.app-nav a.is-active {
+  background: linear-gradient(135deg, #4ade80, #16a34a);
+  border-color: transparent;
+  color: #05210f;
+  box-shadow: 0 6px 18px -6px rgba(34, 197, 94, 0.7);
+}
+
+/* --- Hero: solar panel floor --- */
+.hero {
+  min-height: 70vh;
+  padding: 80px 22px 130px;
+}
+
+.hero-content {
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -12%;
+  height: 55%;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(94, 234, 212, 0.28) 1px, transparent 1px) 0 0 / 100% 42px,
+    linear-gradient(90deg, rgba(94, 234, 212, 0.22) 1px, transparent 1px) 0 0 / 56px 100%,
+    linear-gradient(180deg, rgba(13, 148, 136, 0.32), rgba(13, 148, 136, 0.04));
+  transform: perspective(520px) rotateX(58deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 15%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 15%, transparent 92%);
+}
+
+.hero h1 {
+  font-size: clamp(38px, 8vw, 72px);
+}
+
+/* Desktop: left-aligned hero, sun on the right */
+@media (min-width: 900px) {
+  .hero {
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 78vh;
+    padding-left: clamp(48px, 7vw, 110px);
+  }
+
+  .hero-content {
+    max-width: 620px;
+  }
+
+  .hero::before {
+    left: auto;
+    right: 6%;
+    margin-left: 0;
+  }
+}
+
+/* --- Sections fade in on scroll --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* ===== STEP 27: CIRCULAR BATTERY GAUGE ===== */
+
+/* Lets the ring fill animate smoothly (older browsers just jump) */
+@property --pct {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 50;
+}
+
+.battery-ring {
+  --pct: 50;
+  --ring: #4ade80;
+  --ring-glow: rgba(74, 222, 128, 0.45);
+
+  position: relative;
+  width: min(240px, 100%);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--ring) calc(var(--pct) * 1%), #263449 0);
+  box-shadow: 0 0 36px -8px var(--ring-glow);
+  transition: --pct 0.6s ease;
+}
+
+.battery-ring.ring-mid {
+  --ring: #facc15;
+  --ring-glow: rgba(250, 204, 21, 0.45);
+}
+
+.battery-ring.ring-low {
+  --ring: #f87171;
+  --ring-glow: rgba(248, 113, 113, 0.5);
+}
+
+/* Dark centre that turns the disc into a ring */
+.battery-ring::before {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #172437, #0b1220);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.6);
+}
+
+.battery-ring-inner {
+  position: absolute;
+  inset: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+#ring-percent {
+  font-size: clamp(34px, 9vw, 50px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ring);
+  font-variant-numeric: tabular-nums;
+}
+
+#ring-status {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+}
+
+.battery-ring-inner small {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Soft pulse while charging */
+@keyframes ringPulse {
+  0%, 100% { box-shadow: 0 0 22px -8px var(--ring-glow); }
+  50% { box-shadow: 0 0 46px -4px var(--ring-glow); }
+}
+
+.battery-ring.ring-charging {
+  animation: ringPulse 2.4s ease-in-out infinite;
+}
+
+/* The ring replaces the old bar and big percentage */
+#battery-gauge,
+#battery-percent {
+  display: none;
+}
+
+/* Battery layout: ring on top (phone), ring on the left (desktop) */
+#battery .battery-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+/* Stat rows */
+#battery .battery-container > p:not(#battery-percent) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 14px 16px;
+  background: linear-gradient(160deg, rgba(51, 65, 85, 0.45), rgba(30, 41, 59, 0.6));
+  border: 1px solid #334155;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+#battery .battery-container > p span {
+  font-size: 17px;
+  font-weight: 800;
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 720px) {
+  #battery .battery-container {
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: center;
+  }
+
+  #battery .battery-ring {
+    grid-column: 1;
+    grid-row: span 4;
+    margin: 0;
+  }
+
+  #battery .battery-container > p:not(#battery-percent) {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battery-ring.ring-charging {
+    animation: none;
+  }
+}
+/* ===== STEP 29: GRAPH CARDS ===== */
+
+#graphs .chart-container {
+  background: linear-gradient(160deg, rgba(15, 25, 41, 0.9), rgba(17, 28, 45, 0.9));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+}
+
+#graphs .chart-container h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e2e8f0;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+#graphs .chart-container h3::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#graphs .chart-container:nth-of-type(1) h3::before {
+  background: #facc15;
+  box-shadow: 0 0 10px #facc15;
+}
+
+#graphs .chart-container:nth-of-type(2) h3::before {
+  background: #4ade80;
+  box-shadow: 0 0 10px #4ade80;
+}
+
+#graphs .chart-container:nth-of-type(3) h3::before {
+  background: #60a5fa;
+  box-shadow: 0 0 10px #60a5fa;
+  }
