@@ -1,0 +1,1016 @@
+<!-- ==========================================
+     SolarSense
+     Smart Solar Energy Monitoring Simulator
+     HTML Foundation
+     ========================================== -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarSense – Smart Solar Energy Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <h1>☀ SolarSense</h1>
+
+  <span class="sim-badge">SIMULATED</span>
+
+  <nav class="app-nav">
+  <a href="#home">Home</a>
+  <a href="#system-overview">Overview</a>
+  <a href="#energy-flow">Energy Flow</a>
+  <a href="#graphs">Analytics</a>
+  <a href="#controls">Settings</a>
+  <a href="#savings">Savings</a>
+  </nav>
+</header>
+
+
+<!-- MAIN DASHBOARD -->
+<main class="app">
+  <section id="home" class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">☀ SMART ENERGY SIMULATOR</span>
+
+    <h1>Power Your Home.<br>Understand Your Energy.</h1>
+
+    <p>
+      Explore how solar panels, battery storage and the electricity grid
+      work together to power a modern home.
+    </p>
+
+    <a href="#system-overview" class="hero-button">
+      Explore Dashboard ↓
+    </a>
+
+    <small>SIMULATED ENVIRONMENT · NOT LIVE HARDWARE DATA</small>
+  </div>
+  </section>
+  
+<!-- SYSTEM OVERVIEW -->
+<section id="system-overview">
+  <h2>System Overview</h2>
+
+  <div class="overview-grid">
+
+  <div class="overview-card">
+    <span>System Status</span>
+    <p id="overview-status">Paused</p>
+  </div>
+
+  <div class="overview-card">
+    <span>Simulation Time</span>
+    <p id="overview-time">12:00</p>
+  </div>
+
+  <div class="overview-card">
+    <span>Weather</span>
+    <p id="overview-weather">Clear</p>
+  </div>
+
+  <div class="overview-card">
+    <span>Solar Capacity</span>
+    <p id="overview-solar">3 kW</p>
+  </div>
+
+  <div class="overview-card">
+    <span>Battery Capacity</span>
+    <p id="overview-battery">5 kWh</p>
+
+    <div class="overview-battery-track">
+      <div id="overview-battery-fill"></div>
+    </div>
+    <small id="overview-battery-percent">50%</small>
+  </div>
+
+  <div class="overview-card">
+    <span>System Health</span>
+    <p id="overview-health">Normal</p>
+    <small id="overview-health-message">
+      All systems operating normally
+    </small>
+  </div>
+
+  <div class="overview-card">
+    <span>Battery Charged Today</span>
+    <p id="overview-charged">0.00 kWh</p>
+  </div>
+
+  <div class="overview-card">
+    <span>Battery Discharged Today</span>
+    <p id="overview-discharged">0.00 kWh</p>
+  </div>
+
+  </div>
+</section>
+  
+  <!-- SIMULATION CONTROLS -->
+  <section id="sim-bar">
+    <h2>Simulation Controls</h2>
+
+    <div>
+      <label for="input-hour">Simulation Hour</label>
+      <input
+        type="range"
+        id="input-hour"
+        min="0"
+        max="23"
+        value="12"
+      >
+
+      <span id="out-hour">12:00</span>
+    </div>
+
+    <div>
+      <button id="btn-play">▶ Play</button>
+      <button id="btn-pause">⏸ Pause</button>
+      <button id="btn-reset">↺ Reset</button>
+      <button id="btn-step">⏭ Step</button>
+
+<label for="speed-select">Play Speed</label>
+<select id="speed-select">
+  <option value="1000">Normal (1 step/sec)</option>
+  <option value="500">Fast (2 steps/sec)</option>
+  <option value="250">Very Fast (4 steps/sec)</option>
+</select>
+    </div>
+
+    <p>
+      <small>Simulation time: <span id="sim-time">12:00</span></small>
+    </p>
+  </section>
+
+
+  <!-- LIVE VALUES -->
+  <section id="live-cards">
+    <h2>Live Energy Dashboard</h2>
+
+    <div class="live-card">
+      <h3>Solar Generation</h3>
+      <p id="val-solar">0.00 kW</p>
+      <small>Simulated solar output</small>
+    </div>
+
+    <div class="live-card">
+      <h3>Home Consumption</h3>
+      <p id="val-load">0.00 kW</p>
+      <small>Current household load</small>
+    </div>
+
+    <div class="live-card">
+      <h3>Battery Charge</h3>
+      <p id="val-soc">50%</p>
+      <small>State of charge</small>
+    </div>
+
+    <div class="live-card">
+      <h3>Grid Power</h3>
+      <p id="val-grid">0.00 kW</p>
+      <small>Import / Export</small>
+    </div>
+  </section>
+
+
+  <!-- POWER FLOW -->
+<section id="energy-flow">
+  <h2>Power Flow</h2>
+  <p class="section-description">
+  See how solar energy powers your home, charges the battery
+  and interacts with the electricity grid.
+  </p>
+  <span class="section-tag">LIVE ENERGY MONITORING</span>
+
+  <div class="live-energy-flow">
+
+    <div class="energy-node solar-node">
+      <span>☀️</span>
+      <strong>Solar Panels</strong>
+      <p id="flow-solar">0.00 kW</p>
+    </div>
+
+    <div class="energy-arrow">➜</div>
+
+    <div class="energy-node home-node">
+      <span>🏠</span>
+      <strong>Home</strong>
+      <p id="flow-load">0.00 kW</p>
+    </div>
+
+    <div class="energy-branches">
+
+      <div class="energy-node battery-node">
+        <span>🔋</span>
+        <strong>Battery</strong>
+        <p id="flow-battery">0.00 kW</p>
+        <small id="flow-battery-status">Idle</small>
+      </div>
+
+      <div class="energy-node grid-node">
+        <span>⚡</span>
+        <strong>Grid</strong>
+        <p id="flow-grid">0.00 kW</p>
+        <small id="flow-grid-status">Grid Idle</small>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="energy-legend">
+    <span><i class="legend-dot green"></i> Active</span>
+    <span><i class="legend-dot blue"></i> Battery Charging</span>
+    <span><i class="legend-dot orange"></i> Grid Exporting</span>
+  </div>
+
+  <div class="grid-status-panel">
+  <span class="grid-status-label">GRID CONNECTION</span>
+  <p id="grid-status">Grid status: Standby</p>
+  <small>Import = buying electricity · Export = sending electricity</small>
+  </div>
+
+  <small>
+    Positive power supplies the home.
+    Negative power indicates charging or exporting.
+  </small>
+</section>
+
+
+  <!-- BATTERY -->
+  <section id="battery">
+    <h2>Battery Monitoring</h2>
+
+    <div class="battery-container">
+
+      <div
+        id="battery-gauge"
+        role="meter"
+        aria-label="Battery charge"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+      >
+        <div id="battery-fill"></div>
+      </div>
+
+      <p id="battery-percent">50%</p>
+
+      <p>
+        Battery Capacity:
+        <span id="battery-capacity-display">5 kWh</span>
+      </p>
+
+      <p>
+        Energy Stored:
+        <span id="battery-energy">2.50 kWh</span>
+      </p>
+
+      <p>
+        Battery Power:
+        <span id="battery-power">0.00 kW</span>
+      </p>
+
+      <p>
+        Battery Status:
+        <span id="battery-status">Idle</span>
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- DAILY SUMMARY -->
+  <section id="daily-summary">
+    <h2>Daily Energy Summary</h2>
+
+    <div class="summary-grid">
+
+      <div>
+        <h3>Solar Energy</h3>
+        <p id="sum-solar">0.00 kWh</p>
+      </div>
+
+      <div>
+        <h3>Energy Consumed</h3>
+        <p id="sum-load">0.00 kWh</p>
+      </div>
+
+      <div>
+        <h3>Grid Import</h3>
+        <p id="sum-import">0.00 kWh</p>
+      </div>
+
+      <div>
+        <h3>Grid Export</h3>
+        <p id="sum-export">0.00 kWh</p>
+      </div>
+
+      <div>
+        <h3>Battery Charged</h3>
+        <p id="sum-charge">0.00 kWh</p>
+      </div>
+
+      <div>
+        <h3>Battery Discharged</h3>
+        <p id="sum-discharge">0.00 kWh</p>
+      </div>
+
+      <div>
+        <h3>Energy Balance</h3>
+        <p id="sum-balance">0.00 kWh</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- GRAPHS -->
+  <section id="graphs">
+    
+    <h2>Energy Graphs</h2>
+<p class="section-description">
+  <span class="section-tag">ENERGY INSIGHTS</span>
+  Track solar generation, home energy consumption and grid exchange
+  throughout your simulated day.
+</p>
+    <div class="chart-container">
+      <h3>Power Throughout the Day</h3>
+      <canvas id="chart-power"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h3>Battery State of Charge</h3>
+      <canvas id="chart-soc"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h3>Daily Energy</h3>
+      <canvas id="chart-energy"></canvas>
+    </div>
+  </section>
+
+
+  <!-- SETTINGS -->
+  <section id="controls">
+    <span class="section-tag">SYSTEM CONFIGURATION</span>
+
+<p class="section-description">
+  Customize solar capacity, battery settings, weather conditions,
+  electricity tariffs and household appliance usage.
+</p>
+    <h2>System Settings</h2>
+
+
+    <!-- SOLAR SETTINGS -->
+    <div id="group-solar">
+      <h3>Solar System</h3>
+
+      <label for="input-solar-capacity">
+        Solar Capacity (kW)
+      </label>
+
+      <input
+        type="number"
+        id="input-solar-capacity"
+        value="3"
+        min="0.1"
+        step="0.1"
+      >
+
+      <label for="input-pr">
+        Performance Ratio
+      </label>
+
+      <input
+        type="number"
+        id="input-pr"
+        value="0.78"
+        min="0"
+        max="1"
+        step="0.01"
+      >
+
+      <label for="input-weather">
+        Weather Condition
+      </label>
+
+      <select id="input-weather">
+        <option value="1">Clear</option>
+        <option value="0.75">Partly Cloudy</option>
+        <option value="0.45">Cloudy</option>
+        <option value="0.2">Rainy</option>
+      </select>
+
+      <p>
+        Sunlight:
+        <span id="val-sun">0 W/m²</span>
+      </p>
+
+      <p>
+        Weather:
+        <span id="val-weather">Clear</span>
+      </p>
+    </div>
+
+
+    <!-- APPLIANCES -->
+    <div id="group-appliances">
+      <h3>Household Appliances</h3>
+
+      <p>
+        Enabled:
+        <span id="count-enabled">0</span>
+      </p>
+
+      <p>
+        Running:
+        <span id="count-running">0</span>
+      </p>
+
+      <p>
+        Total Enabled Load:
+        <span id="load-enabled">0 W</span>
+      </p>
+
+      <p>
+        Operating Load:
+        <span id="load-operating">0 W</span>
+      </p>
+
+
+      <!-- FRIDGE -->
+      <div class="appliance-row" id="appliance-fridge"
+           data-appliance="fridge">
+
+        <h3>Refrigerator</h3>
+
+        <label>
+          <input type="checkbox" id="fridge-on" checked>
+          Enabled
+        </label>
+
+        <label for="fridge-watts">Power (W)</label>
+        <input type="number" id="fridge-watts" value="60">
+
+        <label>
+          <input type="checkbox" id="fridge-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="fridge-start">Start</label>
+        <input type="time" id="fridge-start" value="00:00">
+
+        <label for="fridge-end">End</label>
+        <input type="time" id="fridge-end" value="23:59">
+
+        <p id="fridge-summary">Running</p>
+      </div>
+
+
+      <!-- FAN -->
+      <div class="appliance-row" id="appliance-fan"
+           data-appliance="fan">
+
+        <h3>Ceiling Fan</h3>
+
+        <label>
+          <input type="checkbox" id="fan-on" checked>
+          Enabled
+        </label>
+
+        <label for="fan-watts">Power (W)</label>
+        <input type="number" id="fan-watts" value="75">
+
+        <label>
+          <input type="checkbox" id="fan-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="fan-start">Start</label>
+        <input type="time" id="fan-start" value="08:00">
+
+        <label for="fan-end">End</label>
+        <input type="time" id="fan-end" value="22:00">
+
+        <p id="fan-summary">Scheduled</p>
+      </div>
+
+
+      <!-- LIGHTS -->
+      <div class="appliance-row" id="appliance-lights"
+           data-appliance="lights">
+
+        <h3>Lights</h3>
+
+        <label>
+          <input type="checkbox" id="lights-on" checked>
+          Enabled
+        </label>
+
+        <label for="lights-watts">Power (W)</label>
+        <input type="number" id="lights-watts" value="60">
+
+        <label>
+          <input type="checkbox" id="lights-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="lights-start">Start</label>
+        <input type="time" id="lights-start" value="18:00">
+
+        <label for="lights-end">End</label>
+        <input type="time" id="lights-end" value="23:00">
+
+        <p id="lights-summary">Scheduled</p>
+      </div>
+
+
+      <!-- TV -->
+      <div class="appliance-row" id="appliance-tv"
+           data-appliance="tv">
+
+        <h3>Television</h3>
+
+        <label>
+          <input type="checkbox" id="tv-on" checked>
+          Enabled
+        </label>
+
+        <label for="tv-watts">Power (W)</label>
+        <input type="number" id="tv-watts" value="100">
+
+        <label>
+          <input type="checkbox" id="tv-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="tv-start">Start</label>
+        <input type="time" id="tv-start" value="19:00">
+
+        <label for="tv-end">End</label>
+        <input type="time" id="tv-end" value="23:00">
+
+        <p id="tv-summary">Scheduled</p>
+      </div>
+
+
+      <!-- AC -->
+      <div class="appliance-row" id="appliance-ac"
+           data-appliance="ac">
+
+        <h3>Air Conditioner</h3>
+
+        <label>
+          <input type="checkbox" id="ac-on">
+          Enabled
+        </label>
+
+        <label for="ac-watts">Power (W)</label>
+        <input type="number" id="ac-watts" value="1500">
+
+        <label>
+          <input type="checkbox" id="ac-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="ac-start">Start</label>
+        <input type="time" id="ac-start" value="13:00">
+
+        <label for="ac-end">End</label>
+        <input type="time" id="ac-end" value="17:00">
+
+        <p id="ac-summary">Disabled</p>
+      </div>
+
+
+      <!-- WATER PUMP -->
+      <div class="appliance-row" id="appliance-pump"
+           data-appliance="pump">
+
+        <h3>Water Pump</h3>
+
+        <label>
+          <input type="checkbox" id="pump-on" checked>
+          Enabled
+        </label>
+
+        <label for="pump-watts">Power (W)</label>
+        <input type="number" id="pump-watts" value="550">
+
+        <label>
+          <input type="checkbox" id="pump-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="pump-start">Start</label>
+        <input type="time" id="pump-start" value="06:00">
+
+        <label for="pump-end">End</label>
+        <input type="time" id="pump-end" value="07:00">
+
+        <p id="pump-summary">Scheduled</p>
+      </div>
+
+
+      <!-- GEYSER -->
+      <div class="appliance-row" id="appliance-geyser"
+           data-appliance="geyser">
+
+        <h3>Water Heater</h3>
+
+        <label>
+          <input type="checkbox" id="geyser-on">
+          Enabled
+        </label>
+
+        <label for="geyser-watts">Power (W)</label>
+        <input type="number" id="geyser-watts" value="2000">
+
+        <label>
+          <input type="checkbox" id="geyser-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="geyser-start">Start</label>
+        <input type="time" id="geyser-start" value="06:00">
+
+        <label for="geyser-end">End</label>
+        <input type="time" id="geyser-end" value="07:00">
+
+        <p id="geyser-summary">Disabled</p>
+      </div>
+
+
+      <!-- WASHING MACHINE -->
+      <div class="appliance-row" id="appliance-washer"
+           data-appliance="washer">
+
+        <h3>Washing Machine</h3>
+
+        <label>
+          <input type="checkbox" id="washer-on">
+          Enabled
+        </label>
+
+        <label for="washer-watts">Power (W)</label>
+        <input type="number" id="washer-watts" value="500">
+
+        <label>
+          <input type="checkbox" id="washer-use-schedule" checked>
+          Use Schedule
+        </label>
+
+        <label for="washer-start">Start</label>
+        <input type="time" id="washer-start" value="10:00">
+
+        <label for="washer-end">End</label>
+        <input type="time" id="washer-end" value="11:00">
+
+        <p id="washer-summary">Disabled</p>
+      </div>
+
+
+      <!-- MIXER -->
+      <div class="appliance-row" id="appliance-mixer"
+           data-appliance="mixer">
+
+        <h3>Mixer Grinder</h3>
+
+        <label>
+          <input type="checkbox" id="mixer-on">
+          Enabled
+        </label>
+
+        <label for="mixer-watts">Power (W)</label>
+        <input type="number" id="mixer-watts" value="500">
+
+        <label>
+          <input type="checkbox" id="mixer-use-schedule">
+          Use Schedule
+        </label>
+
+        <label for="mixer-start">Start</label>
+        <input type="time" id="mixer-start" value="08:00">
+
+        <label for="mixer-end">End</label>
+        <input type="time" id="mixer-end" value="08:30">
+
+        <p id="mixer-summary">Disabled</p>
+      </div>
+
+
+      <!-- ELECTRIC COOKTOP -->
+      <div class="appliance-row" id="appliance-cooktop"
+           data-appliance="cooktop">
+
+        <h3>Electric Cooktop</h3>
+
+        <label>
+          <input type="checkbox" id="cooktop-on">
+          Enabled
+        </label>
+
+        <label for="cooktop-watts">Power (W)</label>
+        <input type="number" id="cooktop-watts" value="1800">
+
+        <label>
+          <input type="checkbox" id="cooktop-use-schedule">
+          Use Schedule
+        </label>
+
+        <label for="cooktop-start">Start</label>
+        <input type="time" id="cooktop-start" value="12:00">
+
+        <label for="cooktop-end">End</label>
+        <input type="time" id="cooktop-end" value="12:30">
+
+        <p id="cooktop-summary">Disabled</p>
+      </div>
+
+
+      <!-- CHARGERS -->
+      <div class="appliance-row" id="appliance-chargers"
+           data-appliance="chargers">
+
+        <h3>Phone & Device Chargers</h3>
+
+        <label>
+          <input type="checkbox" id="chargers-on" checked>
+          Enabled
+        </label>
+
+        <label for="chargers-watts">Power (W)</label>
+        <input type="number" id="chargers-watts" value="20">
+
+        <label>
+          <input type="checkbox" id="chargers-use-schedule">
+          Use Schedule
+        </label>
+
+        <label for="chargers-start">Start</label>
+        <input type="time" id="chargers-start" value="00:00">
+
+        <label for="chargers-end">End</label>
+        <input type="time" id="chargers-end" value="23:59">
+
+        <p id="chargers-summary">Running</p>
+      </div>
+
+    </div>
+
+
+    <!-- BATTERY SETTINGS -->
+    <div id="group-battery">
+      <h3>Battery Settings</h3>
+
+      <label for="input-battery-capacity">
+        Battery Capacity (kWh)
+      </label>
+
+      <input
+        type="number"
+        id="input-battery-capacity"
+        value="5"
+        min="0.1"
+        step="0.1"
+      >
+
+      <label for="input-min-soc">
+        Minimum State of Charge (%)
+      </label>
+
+      <input
+        type="number"
+        id="input-min-soc"
+        value="20"
+        min="0"
+        max="100"
+      >
+
+      <label for="input-start-soc">
+        Starting State of Charge (%)
+      </label>
+
+      <input
+        type="number"
+        id="input-start-soc"
+        value="50"
+        min="0"
+        max="100"
+      >
+
+      <label for="input-charge-efficiency">
+        Charging Efficiency (%)
+      </label>
+
+      <input
+        type="number"
+        id="input-charge-efficiency"
+        value="95"
+        min="1"
+        max="100"
+      >
+
+      <label for="input-discharge-efficiency">
+        Discharging Efficiency (%)
+      </label>
+
+      <input
+        type="number"
+        id="input-discharge-efficiency"
+        value="95"
+        min="1"
+        max="100"
+      >
+    </div>
+
+
+    <!-- TARIFF SETTINGS -->
+    <div id="group-tariff">
+      <h3>Electricity Tariff</h3>
+
+      <label for="input-import-tariff">
+        Grid Import Price (₹/kWh)
+      </label>
+
+      <input
+        type="number"
+        id="input-import-tariff"
+        value="6"
+        min="0"
+        step="0.1"
+      >
+
+      <label for="input-export-tariff">
+        Grid Export Price (₹/kWh)
+      </label>
+
+      <input
+        type="number"
+        id="input-export-tariff"
+        value="3"
+        min="0"
+        step="0.1"
+      >
+
+      <label for="input-install-cost">
+        Installation Cost (₹)
+      </label>
+
+      <input
+        type="number"
+        id="input-install-cost"
+        value="300000"
+        min="0"
+      >
+
+      <label for="input-grid-factor">
+        Grid CO₂ Factor (kg/kWh)
+      </label>
+
+      <input
+        type="number"
+        id="input-grid-factor"
+        value="0.73"
+        min="0"
+        step="0.01"
+      >
+    </div>
+
+  </section>
+
+
+  <!-- SAVINGS -->
+  <section id="savings">
+    <h2>Financial Analysis</h2>
+
+    <div>
+      <h3>Daily Savings</h3>
+      <p id="val-sav-day">₹0</p>
+    </div>
+
+    <div>
+      <h3>Monthly Savings</h3>
+      <p id="val-sav-month">₹0</p>
+    </div>
+
+    <div>
+      <h3>Yearly Savings</h3>
+      <p id="val-sav-year">₹0</p>
+    </div>
+
+    <div>
+      <h3>Estimated Payback</h3>
+      <p id="val-sav-payback">-- years</p>
+    </div>
+  </section>
+
+
+  <!-- ENVIRONMENT -->
+  <section id="environment">
+    <h2>Environmental Impact</h2>
+
+    <div>
+      <h3>CO₂ Avoided Today</h3>
+      <p id="val-co2-day">0 kg</p>
+    </div>
+
+    <div>
+      <h3>Renewable Contribution</h3>
+      <p id="val-renewable">0%</p>
+    </div>
+
+    <div>
+      <label for="meter-renewable">
+        Renewable Energy Contribution
+      </label>
+
+      <meter
+        id="meter-renewable"
+        min="0"
+        max="100"
+        value="0"
+      >
+        0%
+      </meter>
+    </div>
+
+    <div>
+      <h3>Equivalent Trees</h3>
+      <p id="env-trees">0</p>
+    </div>
+
+    <div>
+      <h3>Equivalent Distance</h3>
+      <p id="env-distance">0 km</p>
+    </div>
+  </section>
+
+
+  <!-- EQUATIONS -->
+  <section id="equations">
+    <h2>Engineering Equations</h2>
+
+    <div>
+      <h3>Solar Generation</h3>
+      <p>
+        P<sub>PV</sub> =
+        P<sub>rated</sub> ×
+        (G / 1000) ×
+        PR ×
+        f<sub>weather</sub>
+      </p>
+    </div>
+
+    <div>
+      <h3>Energy Consumption</h3>
+      <p>
+        E = P × t
+      </p>
+      <small>
+        Power in kW multiplied by time in hours gives energy in kWh.
+      </small>
+    </div>
+
+    <div>
+      <h3>Energy Balance</h3>
+      <p>
+        Solar + Grid Import + Battery Discharge =
+        Load + Grid Export + Battery Charge
+      </p>
+    </div>
+
+    <div>
+      <h3>CO₂ Reduction</h3>
+      <p>
+        CO₂ Avoided = Displaced Grid Energy × Grid Emission Factor
+      </p>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>SolarSense</p>
+
+    <small>
+      Smart Solar Energy Monitoring & Management Simulator
+    </small>
+
+    <small>
+      This project is a simulation.
+      Values are estimated and not measured from real hardware.
+    </small>
+  </footer>
+
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="./script.js"></script>
+</body>
+                                          </html>
