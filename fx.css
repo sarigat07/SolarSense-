@@ -1,0 +1,113 @@
+/* ===== SolarSense visual upgrade: hero + power flow ===== */
+
+/* --- Power flow: four nodes around a central inverter --- */
+.live-energy-flow.fx-flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    ".       solar ."
+    "battery hub   grid"
+    ".       home  .";
+  gap: 22px 14px;
+  justify-items: center;
+  align-items: center;
+  max-width: 860px;
+  margin: 24px auto;
+}
+.fx-flow .energy-branches { display: contents; }
+.fx-flow .energy-arrow { display: none; }
+.live-energy-flow.fx-flow .energy-node {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 190px;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 6px;
+  box-sizing: border-box;
+  background: #172235;
+}
+.fx-flow .solar-node   { grid-area: solar; }
+.fx-flow .battery-node { grid-area: battery; }
+.fx-flow .grid-node    { grid-area: grid; }
+.fx-flow .home-node    { grid-area: home; }
+
+.fx-hub {
+  grid-area: hub;
+  z-index: 1;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0f172a;
+  border: 2px solid #334155;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #cbd5e1;
+  box-shadow: 0 0 30px rgba(74, 222, 128, 0.25);
+}
+
+.fx-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.fx-lines path { fill: none; stroke-linecap: round; }
+.fx-track { stroke: #26364f; stroke-width: 3; }
+.fx-pulse {
+  stroke-width: 6;
+  stroke-dasharray: 2 16;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px currentColor);
+  stroke: currentColor;
+}
+.fx-pulse.on { opacity: 1; animation: fxFlow 0.7s linear infinite; }
+.fx-pulse.back { animation-direction: reverse; }
+@keyframes fxFlow { to { stroke-dashoffset: -18; } }
+
+/* --- Hero illustration (desktop only) --- */
+.fx-scene { display: none; }
+
+@media (min-width: 1000px) {
+  .hero.fx-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    min-height: min(640px, calc(100vh - 140px));
+    padding: 48px;
+    text-align: left;
+  }
+  .hero.fx-hero .hero-content { max-width: none; margin: 0; text-align: left; }
+  .hero.fx-hero h1 { font-size: clamp(2.6rem, 3.6vw, 3.6rem); line-height: 1.1; }
+  .fx-scene { display: block; width: 100%; height: auto; }
+  .fx-wire {
+    fill: none;
+    stroke: #4ade80;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 2 14;
+    animation: fxFlow 0.7s linear infinite;
+  }
+  .fx-window { animation: fxGlow 3s ease-in-out infinite alternate; }
+  @keyframes fxGlow { from { opacity: 0.6; } to { opacity: 1; } }
+
+  /* Lift on hover */
+  .overview-card, #live-cards > div > div {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .overview-card:hover, #live-cards > div > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px -16px rgba(74, 222, 128, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-pulse.on, .fx-wire, .fx-window { animation: none; }
+}
