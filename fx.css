@@ -111,3 +111,76 @@
 @media (prefers-reduced-motion: reduce) {
   .fx-pulse.on, .fx-wire, .fx-window { animation: none; }
 }
+
+/* ===== Stage 2: matching icons ===== */
+.fx-icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.14em;
+  margin-right: 0.45em;
+  fill: none;
+  stroke: var(--fx-ic, #4ade80);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  -webkit-text-fill-color: initial;
+}
+.app section > h2::before,
+#live-cards .live-card h3::before,
+#savings > div h3::before,
+#environment > div h3::before { content: none !important; }
+button .fx-icon { --fx-ic: currentColor; }
+h1 .fx-icon { --fx-ic: #facc15; }
+#live-cards .live-card:nth-of-type(1) .fx-icon { --fx-ic: #facc15; }
+#live-cards .live-card:nth-of-type(2) .fx-icon { --fx-ic: #fb923c; }
+#live-cards .live-card:nth-of-type(4) .fx-icon { --fx-ic: #38bdf8; }
+.energy-node > span .fx-icon { margin: 0; }
+.solar-node  > span .fx-icon { --fx-ic: #facc15; }
+.home-node   > span .fx-icon { --fx-ic: #fb923c; }
+.battery-node > span .fx-icon { --fx-ic: #a78bfa; }
+.grid-node   > span .fx-icon { --fx-ic: #60a5fa; }
+
+/* ===== Stage 2: desktop layout ===== */
+@media (min-width: 1000px) {
+  #graphs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  #graphs > * { grid-column: 1 / -1; min-width: 0; margin-top: 0; margin-bottom: 0; }
+  #graphs > .chart-container:not(:first-of-type) { grid-column: auto; }
+
+  #controls { display: flex; flex-direction: column; }
+  #controls > .section-tag { order: -3; }
+  #controls > h2 { order: -2; }
+  #controls > .section-description { order: -1; }
+
+  #controls > #group-appliances {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+  #controls > #group-appliances > * { grid-column: 1 / -1; margin: 0; min-width: 0; }
+  #controls > #group-appliances > p { grid-column: span 3; }
+  #controls > #group-appliances > .appliance-row { grid-column: span 4; }
+  #controls > #group-appliances .appliance-row input { min-width: 0; width: 100%; }
+  #controls > #group-appliances .appliance-row input[type="checkbox"] { width: auto; }
+
+  body #savings, body #environment {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  #savings > :not(div), #environment > :not(div) { grid-column: 1 / -1; }
+  #savings > div, #environment > div { margin: 0; min-width: 0; }
+}
+@media (min-width: 1000px) {
+  #controls > #group-appliances .appliance-row input[type="time"] {
+    padding-left: 5px;
+    padding-right: 3px;
+    font-size: 0.8rem;
+    letter-spacing: -0.02em;
+  }
+}
