@@ -858,100 +858,14 @@ function initializeControls() {
 // Initialize controls
 initializeControls();
 
-// GRAPH THEME
-// One place for the look of every graph: quiet greys, hairline grid,
-// no axis borders, soft gradient under the lines.
+// GRAPH COLOURS
+// The graphs themselves are drawn by SolarChart (see charts.js).
 
 const CHART_COLORS = {
   solar:   "#d8b66e",
   load:    "#ece8e0",
   battery: "#86b8a0",
-  grid:    "#8fa8c9",
-  text:    "#8b8a86",
-  line:    "rgba(255, 255, 255, 0.06)"
-};
-
-function chartGradient(rgb) {
-  return (context) => {
-    const area = context.chart.chartArea;
-    if (!area) return "transparent";
-    const g = context.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-    g.addColorStop(0, `rgba(${rgb}, 0.26)`);
-    g.addColorStop(1, `rgba(${rgb}, 0)`);
-    return g;
-  };
-}
-
-if (typeof Chart !== "undefined") {
-  Chart.defaults.font.family = "Inter, system-ui, sans-serif";
-  Chart.defaults.font.size = window.innerWidth < 600 ? 11 : 12;
-  Chart.defaults.color = CHART_COLORS.text;
-  Chart.defaults.borderColor = CHART_COLORS.line;
-  Chart.defaults.animation.duration = 500;
-  Chart.defaults.animation.easing = "easeOutQuart";
-  Chart.defaults.interaction = { mode: "index", intersect: false };
-  Chart.defaults.plugins.legend.align = "start";
-  Chart.defaults.plugins.legend.labels.usePointStyle = true;
-  Chart.defaults.plugins.legend.labels.pointStyle = "circle";
-  Chart.defaults.plugins.legend.labels.boxWidth = 6;
-  Chart.defaults.plugins.legend.labels.boxHeight = 6;
-  Chart.defaults.plugins.legend.labels.padding = 18;
-  Chart.defaults.plugins.tooltip.backgroundColor = "#17171a";
-  Chart.defaults.plugins.tooltip.borderColor = "rgba(255, 255, 255, 0.14)";
-  Chart.defaults.plugins.tooltip.borderWidth = 1;
-  Chart.defaults.plugins.tooltip.titleColor = "#f2f0ec";
-  Chart.defaults.plugins.tooltip.bodyColor = "#cfccc5";
-  Chart.defaults.plugins.tooltip.cornerRadius = 8;
-  Chart.defaults.plugins.tooltip.padding = 12;
-  Chart.defaults.plugins.tooltip.boxPadding = 6;
-}
-
-// Shared options for the two line graphs
-function lineChartOptions(unit, yExtra) {
-  return {
-    responsive: true,
-    maintainAspectRatio: false,
-    layout: { padding: { top: 4, right: 4 } },
-    scales: {
-      x: {
-        grid: { display: false },
-        border: { display: false },
-        ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: window.innerWidth < 600 ? 5 : 8 }
-      },
-      y: Object.assign({
-        grid: { color: CHART_COLORS.line },
-        border: { display: false },
-        ticks: { maxTicksLimit: 5, callback: (v) => v + unit }
-      }, yExtra)
-    },
-    plugins: { legend: { position: "top" } }
-  };
-}
-
-const lineLook = {
-  borderWidth: 2,
-  pointRadius: 0,
-  pointHoverRadius: 4,
-  pointHoverBorderWidth: 2,
-  pointHoverBackgroundColor: "#0a0a0b",
-  tension: 0.4
-};
-
-// Writes each bar's value above it
-const barValueLabels = {
-  id: "barValueLabels",
-  afterDatasetsDraw(chart) {
-    const ctx = chart.ctx;
-    ctx.save();
-    ctx.font = "500 12px Inter, system-ui, sans-serif";
-    ctx.fillStyle = "#f2f0ec";
-    ctx.textAlign = "center";
-    chart.getDatasetMeta(0).data.forEach((bar, i) => {
-      const value = Number(chart.data.datasets[0].data[i]) || 0;
-      ctx.fillText(value.toFixed(2), bar.x, bar.y - 8);
-    });
-    ctx.restore();
-  }
+  grid:    "#8fa8c9"
 };
 
 // POWER THROUGHOUT THE DAY GRAPH
@@ -961,38 +875,21 @@ let powerChart = null;
 function initializePowerChart() {
   const canvas = document.getElementById("chart-power");
 
-  if (!canvas || typeof Chart === "undefined") {
-    console.log("Chart.js or power canvas not found");
+  if (!canvas || typeof SolarChart === "undefined") {
+    console.log("Power graph canvas not found");
     return;
   }
 
-  powerChart = new Chart(canvas, {
+  powerChart = new SolarChart(canvas, {
     type: "line",
     data: {
       labels: [],
       datasets: [
-        Object.assign({
-          label: "Solar generation",
-          data: [],
-          borderColor: CHART_COLORS.solar,
-          backgroundColor: chartGradient("216, 182, 110"),
-          fill: true
-        }, lineLook),
-        Object.assign({
-          label: "Household load",
-          data: [],
-          borderColor: CHART_COLORS.load,
-          borderWidth: 1.5,
-          fill: false
-        }, lineLook, { borderWidth: 1.5 })
+        { label: "Solar generation", data: [], color: CHART_COLORS.solar, fill: true, width: 2 },
+        { label: "Household load", data: [], color: CHART_COLORS.load, fill: false, width: 1.5 }
       ]
     },
-    options: Object.assign(lineChartOptions(" kW", { beginAtZero: true }), {
-      plugins: {
-        legend: { position: "top" },
-        tooltip: { callbacks: { label: (c) => " " + c.dataset.label + "  " + c.parsed.y.toFixed(2) + " kW" } }
-      }
-    })
+    options: { unit: " kW", decimals: 2, minTop: 1 }
   });
 }
 
@@ -1030,26 +927,17 @@ let socChart = null;
 function initializeSOCChart() {
   const canvas = document.getElementById("chart-soc");
 
-  if (!canvas || typeof Chart === "undefined") return;
+  if (!canvas || typeof SolarChart === "undefined") return;
 
-  socChart = new Chart(canvas, {
+  socChart = new SolarChart(canvas, {
     type: "line",
     data: {
       labels: [],
-      datasets: [Object.assign({
-        label: "Battery charge",
-        data: [],
-        borderColor: CHART_COLORS.battery,
-        backgroundColor: chartGradient("134, 184, 160"),
-        fill: true
-      }, lineLook)]
+      datasets: [
+        { label: "Battery charge", data: [], color: CHART_COLORS.battery, fill: true, width: 2 }
+      ]
     },
-    options: Object.assign(lineChartOptions("%", { min: 0, max: 100 }), {
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: (c) => " " + c.parsed.y.toFixed(1) + "%" } }
-      }
-    })
+    options: { unit: "%", decimals: 1, min: 0, max: 100, legend: false }
   });
 }
 
@@ -1075,45 +963,19 @@ let energyChart = null;
 function initializeEnergyChart() {
   const canvas = document.getElementById("chart-energy");
 
-  if (!canvas || typeof Chart === "undefined") return;
+  if (!canvas || typeof SolarChart === "undefined") return;
 
-  energyChart = new Chart(canvas, {
+  energyChart = new SolarChart(canvas, {
     type: "bar",
     data: {
       labels: ["Solar", "Consumption", "Grid import", "Grid export"],
       datasets: [{
         label: "Energy (kWh)",
         data: [0, 0, 0, 0],
-        backgroundColor: [
-          CHART_COLORS.solar,
-          CHART_COLORS.load,
-          CHART_COLORS.grid,
-          CHART_COLORS.battery
-        ],
-        borderRadius: 6,
-        borderSkipped: false,
-        maxBarThickness: 48
+        colors: [CHART_COLORS.solar, CHART_COLORS.load, CHART_COLORS.grid, CHART_COLORS.battery]
       }]
     },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: { padding: { top: 26 } },
-      scales: {
-        x: { grid: { display: false }, border: { display: false } },
-        y: {
-          beginAtZero: true,
-          grid: { color: CHART_COLORS.line },
-          border: { display: false },
-          ticks: { maxTicksLimit: 5, callback: (v) => v + " kWh" }
-        }
-      },
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: (c) => " " + c.parsed.y.toFixed(2) + " kWh" } }
-      }
-    },
-    plugins: [barValueLabels]
+    options: { unit: " kWh" }
   });
 }
 
