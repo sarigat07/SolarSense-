@@ -182,3 +182,44 @@
   add(".hero-tag", "sun");
   ["play", "pause", "reset", "step"].forEach((n) => add(`#btn-${n}`, n));
 })();
+
+/* 5. Money values count up smoothly */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ids = ["val-sav-day", "val-sav-month", "val-sav-year"];
+  const number = (t) => parseFloat(String(t).replace(/[^0-9.\-]/g, "")) || 0;
+
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let shown = number(el.textContent);
+    let target = shown;
+    let busy = false;
+    let frame = 0;
+
+    const obs = new MutationObserver(() => {
+      if (busy) return;
+      const next = number(el.textContent);
+      if (next === target) return;
+      const finalText = el.textContent;
+      const from = shown;
+      target = next;
+      const start = performance.now();
+      cancelAnimationFrame(frame);
+      const tick = (now) => {
+        const t = Math.min((now - start) / 700, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const v = from + (target - from) * eased;
+        busy = true;
+        el.textContent = t < 1
+          ? "₹" + v.toLocaleString("en-IN", { maximumFractionDigits: Math.abs(v) < 100 ? 2 : 0 })
+          : finalText;
+        busy = false;
+        shown = t < 1 ? v : target;
+        if (t < 1) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    });
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+})();

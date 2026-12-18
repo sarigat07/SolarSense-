@@ -184,3 +184,48 @@ h1 .fx-icon { --fx-ic: #facc15; }
     letter-spacing: -0.02em;
   }
 }
+
+/* ===== Stage 3: compact phone header ===== */
+@media (max-width: 700px) {
+  .app-header { padding: 8px 12px; gap: 6px 10px; }
+  .app-header h1 { font-size: 20px; }
+  .app-header .sim-badge { font-size: 0.6rem; padding: 3px 8px; }
+  .app-header .app-nav {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .app-header .app-nav::-webkit-scrollbar { display: none; }
+  .app-header .app-nav a { flex: 0 0 auto; padding: 5px 11px; font-size: 0.8rem; }
+}
+
+/* ===== Stage 3: desktop settings in three columns ===== */
+@media (min-width: 1000px) {
+  #controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  #controls > * { margin-top: 0; margin-bottom: 0; min-width: 0; }
+  #controls > .section-tag,
+  #controls > h2,
+  #controls > .section-description,
+  #controls > #group-appliances { grid-column: 1 / -1; }
+  #controls > .section-tag { order: -4; }
+  #controls > h2 { order: -3; }
+  #controls > .section-description { order: -2; }
+  #group-solar { order: 1; }
+  #group-battery { order: 2; }
+  #group-tariff { order: 3; }
+  #controls > #group-appliances { order: 4; }
+}
+@media (max-width: 700px) {
+  header.app-header { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px 12px; gap: 6px 10px; }
+  header.app-header h1 { flex: 0 0 auto; width: auto; margin: 0; font-size: 20px; }
+  header.app-header .sim-badge { flex: 0 0 auto; margin: 0; }
+  header.app-header .app-nav { flex: 1 0 100%; width: 100%; margin: 0; padding: 0 0 2px; }
+}

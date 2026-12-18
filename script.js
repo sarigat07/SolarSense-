@@ -447,7 +447,8 @@ function formatKWh(value) {
 
 // Format currency
 function formatCurrency(value) {
-  return `₹${value.toFixed(2)}`;
+  const n = Number(value);
+  return "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: Math.abs(n) < 100 ? 2 : 0 });
 }
 
 // Format percentage
