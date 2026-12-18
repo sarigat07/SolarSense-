@@ -217,3 +217,80 @@
     obs.observe(el, { childList: true, characterData: true, subtree: true });
   });
 })();
+
+
+/* 6. Hero: live demo button and live numbers */
+(function () {
+  const demo = document.getElementById("hero-demo");
+  const hero = document.querySelector(".hero-content");
+  if (!demo || !hero) return;
+
+  demo.addEventListener("click", () => {
+    const hour = document.getElementById("input-hour");
+    const speed = document.getElementById("speed-select");
+    const play = document.getElementById("btn-play");
+    if (hour) { hour.value = 6; hour.dispatchEvent(new Event("input", { bubbles: true })); }
+    if (speed) { speed.value = "250"; speed.dispatchEvent(new Event("change", { bubbles: true })); }
+    if (play) play.click();
+    document.getElementById("energy-flow")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Three live numbers that mirror the dashboard
+  const items = [
+    ["Solar now", "val-solar"],
+    ["Battery", "val-soc"],
+    ["Saved per day", "val-sav-day"],
+  ];
+  const strip = document.createElement("div");
+  strip.className = "hero-stats";
+  strip.innerHTML = items.map(([label, id]) =>
+    `<div><span>${label}</span><strong data-from="${id}">--</strong></div>`).join("");
+  hero.querySelector("small")?.before(strip);
+
+  const sync = () => strip.querySelectorAll("[data-from]").forEach((el) => {
+    const src = document.getElementById(el.dataset.from);
+    if (src) el.textContent = src.textContent;
+  });
+  items.forEach(([, id]) => {
+    const src = document.getElementById(id);
+    if (src) new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+  });
+  sync();
+})();
+
+/* 7. One-tap scenarios */
+(function () {
+  const bar = document.getElementById("sim-bar");
+  if (!bar) return;
+
+  const scenarios = [
+    { name: "Sunny day", weather: "1", kw: "3" },
+    { name: "Cloudy day", weather: "0.45", kw: "3" },
+    { name: "Monsoon", weather: "0.2", kw: "3" },
+    { name: "Big 5 kW home", weather: "1", kw: "5" },
+  ];
+
+  const box = document.createElement("div");
+  box.className = "presets";
+  box.innerHTML = `<h3>Try a scenario</h3><div class="preset-row">${
+    scenarios.map((s, i) => `<button type="button" data-i="${i}">${s.name}</button>`).join("")
+  }</div>`;
+  bar.insertBefore(box, bar.querySelector(":scope > p"));
+
+  const set = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = value;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+  };
+
+  box.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-i]");
+    if (!btn) return;
+    const s = scenarios[btn.dataset.i];
+    set("input-weather", s.weather);
+    set("input-solar-capacity", s.kw);
+    box.querySelectorAll("button").forEach((b) => b.classList.toggle("is-on", b === btn));
+  });
+})();
