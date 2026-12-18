@@ -858,6 +858,102 @@ function initializeControls() {
 // Initialize controls
 initializeControls();
 
+// GRAPH THEME
+// One place for the look of every graph: quiet greys, hairline grid,
+// no axis borders, soft gradient under the lines.
+
+const CHART_COLORS = {
+  solar:   "#d8b66e",
+  load:    "#ece8e0",
+  battery: "#86b8a0",
+  grid:    "#8fa8c9",
+  text:    "#8b8a86",
+  line:    "rgba(255, 255, 255, 0.06)"
+};
+
+function chartGradient(rgb) {
+  return (context) => {
+    const area = context.chart.chartArea;
+    if (!area) return "transparent";
+    const g = context.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
+    g.addColorStop(0, `rgba(${rgb}, 0.26)`);
+    g.addColorStop(1, `rgba(${rgb}, 0)`);
+    return g;
+  };
+}
+
+if (typeof Chart !== "undefined") {
+  Chart.defaults.font.family = "Inter, system-ui, sans-serif";
+  Chart.defaults.font.size = window.innerWidth < 600 ? 11 : 12;
+  Chart.defaults.color = CHART_COLORS.text;
+  Chart.defaults.borderColor = CHART_COLORS.line;
+  Chart.defaults.animation.duration = 500;
+  Chart.defaults.animation.easing = "easeOutQuart";
+  Chart.defaults.interaction = { mode: "index", intersect: false };
+  Chart.defaults.plugins.legend.align = "start";
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.pointStyle = "circle";
+  Chart.defaults.plugins.legend.labels.boxWidth = 6;
+  Chart.defaults.plugins.legend.labels.boxHeight = 6;
+  Chart.defaults.plugins.legend.labels.padding = 18;
+  Chart.defaults.plugins.tooltip.backgroundColor = "#17171a";
+  Chart.defaults.plugins.tooltip.borderColor = "rgba(255, 255, 255, 0.14)";
+  Chart.defaults.plugins.tooltip.borderWidth = 1;
+  Chart.defaults.plugins.tooltip.titleColor = "#f2f0ec";
+  Chart.defaults.plugins.tooltip.bodyColor = "#cfccc5";
+  Chart.defaults.plugins.tooltip.cornerRadius = 8;
+  Chart.defaults.plugins.tooltip.padding = 12;
+  Chart.defaults.plugins.tooltip.boxPadding = 6;
+}
+
+// Shared options for the two line graphs
+function lineChartOptions(unit, yExtra) {
+  return {
+    responsive: true,
+    maintainAspectRatio: false,
+    layout: { padding: { top: 4, right: 4 } },
+    scales: {
+      x: {
+        grid: { display: false },
+        border: { display: false },
+        ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: window.innerWidth < 600 ? 5 : 8 }
+      },
+      y: Object.assign({
+        grid: { color: CHART_COLORS.line },
+        border: { display: false },
+        ticks: { maxTicksLimit: 5, callback: (v) => v + unit }
+      }, yExtra)
+    },
+    plugins: { legend: { position: "top" } }
+  };
+}
+
+const lineLook = {
+  borderWidth: 2,
+  pointRadius: 0,
+  pointHoverRadius: 4,
+  pointHoverBorderWidth: 2,
+  pointHoverBackgroundColor: "#0a0a0b",
+  tension: 0.4
+};
+
+// Writes each bar's value above it
+const barValueLabels = {
+  id: "barValueLabels",
+  afterDatasetsDraw(chart) {
+    const ctx = chart.ctx;
+    ctx.save();
+    ctx.font = "500 12px Inter, system-ui, sans-serif";
+    ctx.fillStyle = "#f2f0ec";
+    ctx.textAlign = "center";
+    chart.getDatasetMeta(0).data.forEach((bar, i) => {
+      const value = Number(chart.data.datasets[0].data[i]) || 0;
+      ctx.fillText(value.toFixed(2), bar.x, bar.y - 8);
+    });
+    ctx.restore();
+  }
+};
+
 // POWER THROUGHOUT THE DAY GRAPH
 
 let powerChart = null;
@@ -872,44 +968,31 @@ function initializePowerChart() {
 
   powerChart = new Chart(canvas, {
     type: "line",
-
     data: {
       labels: [],
       datasets: [
-        {
-          label: "Solar Generation (kW)",
+        Object.assign({
+          label: "Solar generation",
           data: [],
-          borderColor: "#f59e0b",
-          tension: 0.3
-        },
-        {
-          label: "Household Load (kW)",
+          borderColor: CHART_COLORS.solar,
+          backgroundColor: chartGradient("216, 182, 110"),
+          fill: true
+        }, lineLook),
+        Object.assign({
+          label: "Household load",
           data: [],
-          borderColor: "#3b82f6",
-          tension: 0.3
-        }
+          borderColor: CHART_COLORS.load,
+          borderWidth: 1.5,
+          fill: false
+        }, lineLook, { borderWidth: 1.5 })
       ]
     },
-
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        y: {
-          beginAtZero: true,
-          title: {
-            display: true,
-            text: "Power (kW)"
-          }
-        },
-        x: {
-          title: {
-            display: true,
-            text: "Time"
-          }
-        }
+    options: Object.assign(lineChartOptions(" kW", { beginAtZero: true }), {
+      plugins: {
+        legend: { position: "top" },
+        tooltip: { callbacks: { label: (c) => " " + c.dataset.label + "  " + c.parsed.y.toFixed(2) + " kW" } }
       }
-    }
+    })
   });
 }
 
@@ -953,29 +1036,20 @@ function initializeSOCChart() {
     type: "line",
     data: {
       labels: [],
-      datasets: [{
-        label: "Battery SoC (%)",
+      datasets: [Object.assign({
+        label: "Battery charge",
         data: [],
-        borderColor: "#16a34a",
-        backgroundColor: "rgba(22,163,74,0.15)",
-        fill: true,
-        tension: 0.3
-      }]
+        borderColor: CHART_COLORS.battery,
+        backgroundColor: chartGradient("134, 184, 160"),
+        fill: true
+      }, lineLook)]
     },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        y: {
-          min: 0,
-          max: 100,
-          title: {
-            display: true,
-            text: "Battery (%)"
-          }
-        }
+    options: Object.assign(lineChartOptions("%", { min: 0, max: 100 }), {
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (c) => " " + c.parsed.y.toFixed(1) + "%" } }
       }
-    }
+    })
   });
 }
 
@@ -1006,36 +1080,40 @@ function initializeEnergyChart() {
   energyChart = new Chart(canvas, {
     type: "bar",
     data: {
-      labels: [
-        "Solar",
-        "Consumption",
-        "Grid Import",
-        "Grid Export"
-      ],
+      labels: ["Solar", "Consumption", "Grid import", "Grid export"],
       datasets: [{
         label: "Energy (kWh)",
         data: [0, 0, 0, 0],
         backgroundColor: [
-          "#f59e0b",
-          "#3b82f6",
-          "#ef4444",
-          "#16a34a"
-        ]
+          CHART_COLORS.solar,
+          CHART_COLORS.load,
+          CHART_COLORS.grid,
+          CHART_COLORS.battery
+        ],
+        borderRadius: 6,
+        borderSkipped: false,
+        maxBarThickness: 48
       }]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      layout: { padding: { top: 26 } },
       scales: {
+        x: { grid: { display: false }, border: { display: false } },
         y: {
           beginAtZero: true,
-          title: {
-            display: true,
-            text: "Energy (kWh)"
-          }
+          grid: { color: CHART_COLORS.line },
+          border: { display: false },
+          ticks: { maxTicksLimit: 5, callback: (v) => v + " kWh" }
         }
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (c) => " " + c.parsed.y.toFixed(2) + " kWh" } }
       }
-    }
+    },
+    plugins: [barValueLabels]
   });
 }
 
@@ -1603,121 +1681,5 @@ console.log("Battery ring connected 🔋");
 
 console.log("First-press fix connected ⏭");
 
-  /* ==========================================
-   STEP 29: GRAPH STYLING (safe version)
-   ========================================== */
 
-(function () {
-  if (typeof Chart === "undefined") {
-    console.log("Chart.js not loaded");
-    return;
-  }
-
-  const small = window.innerWidth < 600;
-
-  // Run one part; if it fails, say which part and carry on
-  function safely(name, fn) {
-    try {
-      fn();
-    } catch (err) {
-      console.log("Graph styling skipped (" + name + "): " + err.message);
-    }
-  }
-
-  const line = {
-    borderWidth: 2.5,
-    pointRadius: 0,
-    pointHoverRadius: 5,
-    tension: 0.35
-  };
-
-  // Colours and fonts for all graphs
-  safely("defaults", () => {
-    Chart.defaults.color = "#94a3b8";
-    Chart.defaults.borderColor = "rgba(148, 163, 184, 0.12)";
-    Chart.defaults.font.size = small ? 11 : 12;
-    Chart.defaults.plugins.legend.position = "bottom";
-    Chart.defaults.plugins.legend.labels.color = "#cbd5e1";
-    Chart.defaults.plugins.legend.labels.usePointStyle = true;
-    Chart.defaults.plugins.legend.labels.boxWidth = 8;
-    Chart.defaults.plugins.tooltip.backgroundColor =
-      "rgba(15, 23, 42, 0.95)";
-    Chart.defaults.plugins.tooltip.cornerRadius = 10;
-    Chart.defaults.plugins.tooltip.padding = 10;
-  });
-
-  // 1. Power graph
-  safely("power graph", () => {
-    if (!powerChart) return;
-
-    Object.assign(powerChart.data.datasets[0], line, {
-      borderColor: "#facc15",
-      backgroundColor: "rgba(250, 204, 21, 0.14)",
-      fill: true
-    });
-
-    Object.assign(powerChart.data.datasets[1], line, {
-      borderColor: "#fb923c",
-      fill: false
-    });
-
-    powerChart.update();
-  });
-
-  safely("power axis", () => {
-    if (!powerChart) return;
-    powerChart.options.scales.x.ticks.maxRotation = 0;
-    powerChart.options.scales.x.ticks.maxTicksLimit = small ? 5 : 10;
-    powerChart.update();
-  });
-
-  // 2. Battery graph
-  safely("battery graph", () => {
-    if (!socChart) return;
-
-    Object.assign(socChart.data.datasets[0], line, {
-      borderColor: "#4ade80",
-      backgroundColor: "rgba(74, 222, 128, 0.16)",
-      fill: true
-    });
-
-    socChart.update();
-  });
-
-  safely("battery axis", () => {
-    if (!socChart) return;
-    socChart.options.scales.x.ticks.maxRotation = 0;
-    socChart.options.scales.x.ticks.maxTicksLimit = small ? 5 : 10;
-    socChart.options.scales.y.ticks.callback = (v) => v + "%";
-    socChart.update();
-  });
-
-  // 3. Daily energy graph
-  safely("energy graph", () => {
-    if (!energyChart) return;
-
-    Object.assign(energyChart.data.datasets[0], {
-      backgroundColor: ["#facc15", "#fb923c", "#60a5fa", "#4ade80"],
-      borderRadius: 8,
-      maxBarThickness: 56
-    });
-
-    energyChart.update();
-  });
-
-  safely("energy axis", () => {
-    if (!energyChart) return;
-    energyChart.options.scales.x.grid.display = false;
-    energyChart.update();
-  });
-
-  safely("energy tooltip", () => {
-    if (!energyChart) return;
-    energyChart.options.plugins.tooltip.callbacks.label = (ctx) =>
-      " " + ctx.parsed.y.toFixed(2) + " kWh";
-    energyChart.update();
-  });
-})();
-
-console.log("Graph styling connected 📈");
     

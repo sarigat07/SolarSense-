@@ -16,7 +16,7 @@
   flow.prepend(svg);
   flow.append(hub);
 
-  const colors = { solar: "#facc15", home: "#fb923c", battery: "#a78bfa", grid: "#60a5fa" };
+  const colors = { solar: "#d8b66e", home: "#ece8e0", battery: "#86b8a0", grid: "#8fa8c9" };
   const lines = {};
 
   Object.keys(colors).forEach((name) => {
@@ -74,33 +74,27 @@
   hero.classList.add("fx-hero");
   hero.insertAdjacentHTML("beforeend", `
   <svg class="fx-scene" viewBox="0 0 520 420" aria-hidden="true">
-    <defs>
-      <linearGradient id="fxPanel" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1e3a8a"/>
-      </linearGradient>
-      <radialGradient id="fxSun">
-        <stop offset="0" stop-color="#fde68a"/><stop offset="0.35" stop-color="#facc15"/>
-        <stop offset="1" stop-color="#facc15" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <circle class="fx-sun" cx="420" cy="80" r="80" fill="url(#fxSun)"/>
-    <ellipse cx="260" cy="382" rx="240" ry="18" fill="#22c55e" opacity="0.14"/>
-    <g class="fx-house">
-      <path d="M95 200 H365 V375 H95 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
-      <path d="M70 205 L150 100 H340 L395 205 Z" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-      <g fill="url(#fxPanel)" stroke="#bae6fd" stroke-width="1.5">
-        <path d="M160 112 H216 L206 150 H132 Z"/><path d="M224 112 H280 L282 150 H214 Z"/>
-        <path d="M288 112 H334 L352 150 H290 Z"/><path d="M126 158 H204 L193 196 H96 Z"/>
-        <path d="M212 158 H282 L284 196 H202 Z"/><path d="M290 158 H356 L374 196 H292 Z"/>
+    <circle class="fx-sun" cx="420" cy="86" r="34" fill="none" stroke="#c8a96a" stroke-width="1.2"/>
+    <circle cx="420" cy="86" r="52" fill="none" stroke="#c8a96a" stroke-width="0.6" opacity="0.4"/>
+    <line x1="40" y1="376" x2="480" y2="376" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+    <g class="fx-house" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M100 376V206H360V376"/>
+      <path d="M72 210L150 104H342L392 210Z"/>
+      <g stroke="#c8a96a" stroke-width="1">
+        <path d="M168 116H222L212 152H140Z"/><path d="M230 116H284L286 152H220Z"/>
+        <path d="M292 116H334L350 152H294Z"/><path d="M132 160H210L199 198H104Z"/>
+        <path d="M218 160H286L288 198H208Z"/><path d="M294 160H354L372 198H296Z"/>
       </g>
-      <g class="fx-window" fill="#fde68a">
-        <rect x="125" y="240" width="58" height="52" rx="6"/><rect x="205" y="240" width="58" height="52" rx="6"/>
-      </g>
-      <rect x="292" y="270" width="46" height="105" rx="6" fill="#334155"/>
+      <rect x="128" y="244" width="58" height="52" rx="2"/>
+      <rect x="208" y="244" width="58" height="52" rx="2"/>
+      <rect x="296" y="272" width="46" height="104" rx="2"/>
     </g>
-    <path class="fx-wire" d="M365 300 H440 V330"/>
-    <rect x="412" y="330" width="56" height="46" rx="8" fill="#0f172a" stroke="#a78bfa" stroke-width="3"/>
-    <path d="M444 338 L431 355 H440 L436 369 L450 350 H441 Z" fill="#a78bfa"/>
+    <g class="fx-window" fill="#c8a96a" opacity="0.8">
+      <rect x="130" y="246" width="54" height="48" rx="1"/><rect x="210" y="246" width="54" height="48" rx="1"/>
+    </g>
+    <path class="fx-wire" d="M360 310H440V334"/>
+    <rect x="414" y="334" width="52" height="42" rx="6" fill="none" stroke="#86b8a0" stroke-width="1.2"/>
+    <path d="M443 342L431 357H439L436 369L449 352H441Z" fill="none" stroke="#86b8a0" stroke-width="1.2" stroke-linejoin="round"/>
   </svg>`);
 
   // 3. GSAP entrance. If GSAP does not load, everything simply shows as normal.
